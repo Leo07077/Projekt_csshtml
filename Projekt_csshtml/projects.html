@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Min Portfolio | Projekt & Kontakt</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">MinPortfolio</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="about.html">Om mig</a></li>
+                <li><a href="projects.html" class="active">Projekt & Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="projects-section">
+            <h1>Mina Projekt</h1>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <h3>Webbshop Layout</h3>
+                    <p>En responsiv skiss för en e-handelstjänst byggd helt i CSS Grid.</p>
+                    <a href="#" class="card-btn">Läs mer</a>
+                </article>
+
+                <article class="project-card">
+                    <h3>Nyhetssida</h3>
+                    <p>Ett tidningsliknande gränssnitt med mycket fokus på ren typografi.</p>
+                    <a href="#" class="card-btn">Läs mer</a>
+                </article>
+
+                <article class="project-card">
+                    <h3>Kafé-hemsida</h3>
+                    <p>En landningssida för ett fiktivt kafé med inbäddad karta och meny.</p>
+                    <a href="#" class="card-btn">Läs mer</a>
+                </article>
+            </div>
+        </section>
+
+
+        <section class="contact-section">
+            <h2>Kontakta Mig</h2>
+            <form action="#" method="POST" class="contact-form">
+                <fieldset>
+                    <legend>Dina Uppgifter</legend>
+                    
+                    <div class="form-group">
+                        <label for="name">Namn *</label>
+                        <input type="text" id="name" name="name" placeholder="Ditt förnamn och efternamn" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-post *</label>
+                        <input type="email" id="email" name="email" placeholder="namn@mail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Meddelande *</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Skriv ditt meddelande här..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Skicka meddelande</button>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Webbutveckling 2 - Alla rättigheter reserverade.</p>
+    </footer>
+
+</body>
+</html>

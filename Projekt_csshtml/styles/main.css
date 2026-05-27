@@ -1,0 +1,351 @@
+/* ==========================================================================
+   DESIGN-VARIABLER (Inbakat överst för smidighet)
+   ========================================================================== */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-color: #f8fafc;
+    --text-color: #1e293b;
+    --text-light: #64748b;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --line-height: 1.6;
+    --letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   GRUNDINSTÄLLNINGAR & TYPOGRAFI
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: var(--line-height);
+    letter-spacing: var(--letter-spacing);
+}
+
+h1, h2, h3 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   LAYOUT: NAVBAR (Flexbox-krav)
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+/* Pseudo-classes: hover, active, focus (Krav) */
+.nav-links a:hover,
+.nav-links a.active,
+.nav-links a:focus {
+    color: var(--primary-color);
+    outline: none;
+}
+
+/* ==========================================================================
+   HERO SECTION (Responsiv bild + text)
+   ========================================================================== */
+.hero {
+    background: linear-gradient(rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.05)), url('https://via.placeholder.com/1200x400') no-repeat center center/cover;
+    padding: 5rem 2rem;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn:hover, .btn:active {
+    background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   LAYOUT: GRID & KORT (CSS Grid-krav + Box model)
+   ========================================================================== */
+section {
+    padding: 3rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.cards-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.card, .project-card {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.project-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.project-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.project-card h3, .project-card p {
+    padding: 1rem 1rem 0 1rem;
+}
+
+.project-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.card-btn {
+    display: inline-block;
+    margin: 0 1rem 1.5rem 1rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   OM MIG (Positionering & Tabell-krav)
+   ========================================================================== */
+.about-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.about-content {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    position: relative; /* Positionerings-krav */
+}
+
+.profile-img {
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.download-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--primary-color);
+}
+
+.skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0 3rem 0;
+}
+
+.skills-table th, .skills-table td {
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    text-align: left;
+}
+
+/* nth-child selektor (Krav) */
+.skills-table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.skills-table th {
+    background-color: #f1f5f9;
+}
+
+.timeline {
+    list-style-type: square;
+    padding-left: 1.5rem;
+    margin-top: 1rem;
+}
+
+.timeline li {
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   FORMS & KONTAKT (Formstruktur & Attributselektorer)
+   ========================================================================== */
+.contact-form fieldset {
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.contact-form legend {
+    padding: 0 0.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Attributselektorer (Krav från läraren) */
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid var(--primary-color);
+}
+
+.submit-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Media/Karta */
+.video-container {
+    margin-top: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-light);
+    margin-top: 4rem;
+}
+
+/* ==========================================================================
+   RESPONSIVITET (Media Queries enligt lärarens exakta mått)
+   ========================================================================== */
+
+/* Tablet-breakpoint: 601px - 900px */
+@media (max-width: 900px) {
+    .cards-grid, .projects-grid {
+        grid-template-columns: repeat(2, 1fr); /* Skiftar layout till 2 kolumner */
+    }
+    .hero {
+        padding: 4rem 1.5rem;
+    }
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Mobil-breakpoint: 0px - 600px */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column; /* Nav justeras från horisontell till vertikal */
+        gap: 1rem;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .cards-grid, .projects-grid {
+        grid-template-columns: 1fr; /* Grid items reflowar till 1 kolumn */
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Förhindrar horisontell scroll på mobila enheter */
+    body {
+        overflow-x: hidden; 
+    }
+    
+    section {
+        padding: 2rem 1rem;
+    }
+}
